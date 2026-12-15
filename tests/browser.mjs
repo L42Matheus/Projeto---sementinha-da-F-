@@ -13,16 +13,36 @@ try {
   await p.waitForSelector(".hero");
   await p.evaluate(() => navigator.serviceWorker.ready);
   const click = (s) => p.getByText(s, { exact: true }).first().click();
-  await click("Começar história");
+  await click("Mapa");
+  await p.locator(".stage.current").click();
+  await click("Ouvir");
+  await p.waitForFunction(
+    () => document.querySelector("audio").currentTime > 0.1,
+  );
+  await click("Pausar");
+  await click("Continuar áudio");
+  await p.getByLabel("Ouvir novamente").click();
+  await p.getByLabel("Colher semente").click();
   await click("Avançar");
   await p.getByText("2/5", { exact: true }).waitFor();
   await p.reload();
   await click("Continuar");
   await p.getByText("2/5", { exact: true }).waitFor();
-  for (let i = 0; i < 3; i++) await click("Avançar");
+  for (let i = 0; i < 3; i++) {
+    await p.getByLabel("Colher semente").click();
+    await click("Avançar");
+  }
   await click("Foi dormir");
   await p.getByText(/pensar juntos/).waitFor();
   await click("Foi procurar a ovelha");
+  await p.getByText("Jogar desafio", { exact: false }).click();
+  for (let i = 0; i < 3; i++)
+    await p
+      .getByLabel(/^ovelha /)
+      .filter({ visible: true })
+      .nth(i)
+      .click();
+  await p.getByLabel("3 de 3 estrelas").waitFor();
   await click("Ver meu jardim");
   await p.locator(".plots button:enabled").first().click();
   await p.locator(".plots button").nth(3).click();
@@ -42,6 +62,11 @@ try {
   });
   await p.context().setOffline(true);
   await p.reload();
+  await click("Jogar fase");
+  await click("Ouvir");
+  await p.waitForFunction(
+    () => document.querySelector("audio").currentTime > 0.1,
+  );
   await click("Jardim");
   await p.locator(".plots button").nth(3).click();
   await click("Atividades");
@@ -61,7 +86,7 @@ try {
   await click("Criar perfil");
   await click("Início");
   await p.getByText("Olá, Sol!").waitFor();
-  await p.getByText("0 flores").waitFor();
+  assert.equal(await p.locator(".score").innerText(), "0");
   assert.deepEqual(errors, []);
   console.log(
     "OK • leitura, retomada, pergunta, jardim, modo offline, jogo e perfis",

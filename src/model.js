@@ -27,3 +27,26 @@ export function dayIndex(date = new Date()) {
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000
   );
 }
+
+export function collect(p, s, i) {
+  const found = p.seeds?.[s.id] || [];
+  if (found.includes(i)) return p;
+  return { ...p, seeds: { ...p.seeds, [s.id]: [...found, i] } };
+}
+export function medals(p, s) {
+  return [
+    p.done.includes(s.id),
+    p.seeds?.[s.id]?.length === s.scenes.length,
+    !!p.bonus?.includes(s.id),
+  ];
+}
+export function award(p, s, books) {
+  const next = earn(p, "done", s.id);
+  if (
+    !books
+      .filter((x) => x.world === s.world)
+      .every((x) => next.done.includes(x.id))
+  )
+    return next;
+  return earn({ ...next, worlds: next.worlds || [] }, "worlds", s.world);
+}

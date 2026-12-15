@@ -32,3 +32,36 @@ test("uma missão por dia local", () => {
   const p = earn(profile(), "missions", d);
   assert.equal(earn(p, "missions", d), p);
 });
+
+import { collect, medals, award } from "../src/model.js";
+import clips from "../src/data/audio.json" with { type: "json" };
+import extras from "../src/data/extras.json" with { type: "json" };
+import { statSync } from "node:fs";
+test("estrelas e prêmio de mundo sem duplicação", () => {
+  const s = stories[0];
+  let p = profile();
+  for (const i of [0, 0, 1, 2, 3]) p = collect(p, s, i);
+  assert.deepEqual(medals(p, s), [false, true, false]);
+  for (const x of stories.filter((x) => x.world === 0))
+    p = award(p, x, stories);
+  assert.deepEqual(award(p, s, stories).worlds, [0]);
+  assert.deepEqual(medals({ ...p, bonus: [s.id] }, s), [true, true, true]);
+});
+test("catálogo narrado completo na ordem das opções", () => {
+  const lines = extras.prayers.map((x) => x[2]);
+  for (const s of stories)
+    lines.push(
+      ...s.scenes,
+      s.mission,
+      s.reflection + " " + s.mission,
+      s.question +
+        " " +
+        s.options.map((_, i) => s.options[(s.id.length + i) % 3]).join(". ") +
+        ".",
+    );
+  for (const line of lines)
+    assert.ok(
+      clips[line] && statSync("public" + clips[line]).size > 3000,
+      line,
+    );
+});

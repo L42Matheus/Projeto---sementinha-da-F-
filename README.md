@@ -2,7 +2,7 @@
 
 Pequenas histórias, grandes ensinamentos.
 
-PWA em português para famílias. Dez adaptações bíblicas, quatro mundos, missões, seis orações, atividades e jardim pessoal. O dia de instalação abre com A ovelhinha perdida. A seleção avança à meia-noite local. Todas as histórias estão disponíveis desde o começo.
+PWA em português para famílias. Dez adaptações bíblicas, quatro mundos, missões, seis orações, atividades e jardim pessoal. O dia de instalação abre com A ovelhinha perdida. A seleção diária avança à meia-noite local. A tela inicial prioriza a última fase aberta ou a próxima fase da aventura. Todas as histórias estão disponíveis desde o começo.
 
 ## Executar
 
@@ -24,8 +24,13 @@ Conecte o repositório na branch main em um serviço Railway. O Dockerfile execu
 
 ## Limites e validações pendentes
 
-A voz é sintetizada pela Web Speech API, preferencialmente local pt-BR. Disponibilidade, pausa e uso sem conexão dependem do aparelho e da voz instalada. Sem voz local o navegador pode usar um serviço de voz para ler o texto fixo. Não há faixas gravadas. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
+Os 76 arquivos MP3 em public/audio foram sintetizados previamente com a voz brasileira pf_dora do [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) (Apache-2.0). O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
 
 ## Licenças de terceiros
 
 React, React DOM, Vite e Prettier usam MIT. Lucide React usa ISC e inclui ícones derivados de Feather sob MIT. idb-keyval e Playwright usam Apache-2.0. Nunito e Fredoka via Fontsource usam SIL OFL 1.1. Veja os arquivos de licença dos pacotes instalados e o package-lock.json para versões e dependências transitivas. Emojis são renderizados pelo dispositivo.
+
+
+## Mapa da aventura
+
+O mapa deixa os quatro mundos abertos. Cada fase rende uma estrela pela pergunta, outra por encontrar todos os brotos e a terceira pelo desafio de figuras configurado em src/data/quests.json. As recompensas de mundo são concedidas quando todas as perguntas daquele mundo forem concluídas. O perfil preserva as conquistas anteriores. Para incluir um desafio, use o identificador da história com a instrução, a figura-alvo, cinco distratores e o nome acessível do alvo.

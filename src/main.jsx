@@ -1,3 +1,14 @@
+import {
+  Trail,
+  Stars,
+  Challenge,
+  Discovery,
+  prizes,
+  prizeNames,
+} from "./Trail";
+import { collect, award, medals } from "./model";
+import { Map, Star } from "lucide-react";
+
 import React, { useState as state, useEffect as effect } from "react";
 import { createRoot } from "react-dom/client";
 import { get, set, del } from "idb-keyval";
@@ -14,72 +25,21 @@ import {
   ChevronRight,
   ArrowLeft,
   Flower2,
-  Sun,
-  Pause,
-  RotateCcw,
   Lock,
   Check,
 } from "lucide-react";
 import "@fontsource-variable/nunito";
 import "@fontsource/fredoka/latin-600.css";
 import "./style.css";
+import "./trail.css";
 import { Scene, Seed, Bloom } from "./art";
 import stories from "./data/stories.json";
 import { worlds, prayers, flowers, games } from "./data/extras.json";
 import { profile, earn, move, page, dayIndex } from "./model";
 import Game from "./games";
-const tabs = ["Início", "Histórias", "Jardim", "Atividades", "Perfil"],
-  icons = [House, BookOpen, Sprout, Puzzle, UserRound];
-const voice = window.speechSynthesis;
-function Listen({ text, opt }) {
-  let [status, S] = state("");
-  effect(
-    () => () => {
-      voice?.cancel();
-    },
-    [text],
-  );
-  function start() {
-    voice?.cancel();
-    if (!voice) return S("Voz indisponível");
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "pt-BR";
-    const br = voice
-      .getVoices()
-      .filter((v) => /^pt[-_]BR/i.test(v.lang) && v.localService);
-    if (br.length) u.voice = br[0];
-    u.rate = opt.rate;
-    u.onend = () => S("");
-    u.onerror = (e) => {
-      if (!["interrupted", "canceled"].includes(e.error))
-        S("Verifique a voz pt-BR do aparelho");
-    };
-    voice.resume();
-    voice.speak(u);
-    S("Pausar");
-  }
-  return (
-    <div className="row center">
-      <button
-        onClick={() => {
-          if (status === "Pausar") {
-            voice.pause();
-            S("Continuar áudio");
-          } else if (status === "Continuar áudio") {
-            voice.resume();
-            S("Pausar");
-          } else start();
-        }}
-      >
-        {status === "Pausar" ? <Pause /> : <Volume2 />}
-        {status || "Ouvir"}
-      </button>
-      <button aria-label="Ouvir novamente" onClick={start}>
-        <RotateCcw />
-      </button>
-    </div>
-  );
-}
+const tabs = ["Início", "Mapa", "Jardim", "Atividades", "Perfil"],
+  icons = [House, Map, Sprout, Puzzle, UserRound];
+import Listen, { speaking } from "./Listen";
 let ctx;
 function note(f) {
   if (!window.AudioContext) return;
@@ -87,7 +47,7 @@ function note(f) {
   const o = ctx.createOscillator(),
     g = ctx.createGain();
   o.frequency.value = f;
-  g.gain.value = 0.038;
+  g.gain.value = 0.015;
   g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1);
   o.connect(g).connect(ctx.destination);
   o.start();
@@ -144,7 +104,15 @@ function Quiz({ s, win, opt }) {
   return (
     <>
       <h2>{s.question}</h2>
-      <Listen opt={opt} text={s.question + " " + s.options.join(". ")} />
+      <Listen
+        opt={opt}
+        text={
+          s.question +
+          " " +
+          s.options.map((_, i) => s.options[(s.id.length + i) % 3]).join(". ") +
+          "."
+        }
+      />
       {[0, 1, 2].map((i) => {
         const a = (i + s.id.length) % 3;
         return (
@@ -168,11 +136,13 @@ function Garden({ p, save }) {
   let [chosen, C] = state(null);
   const tokens = Object.keys(p.slots);
   function title(t) {
-    return t.startsWith("done")
-      ? stories.find((s) => "done" + s.id === t)?.reward
-      : t.startsWith("games")
-        ? "Borboleta de " + games[+t.slice(5)]
-        : "Brotinho da missão";
+    return t.startsWith("worlds")
+      ? prizeNames[+t.slice(6)]
+      : t.startsWith("done")
+        ? stories.find((s) => "done" + s.id === t)?.reward
+        : t.startsWith("games")
+          ? "Borboleta de " + games[+t.slice(5)]
+          : "Brotinho da missão";
   }
   return (
     <>
@@ -217,7 +187,9 @@ function Garden({ p, save }) {
                     />
                   </svg>
                 ) : t ? (
-                  t.startsWith("games") ? (
+                  t.startsWith("worlds") ? (
+                    prizes[+t.slice(6)]
+                  ) : t.startsWith("games") ? (
                     "🦋"
                   ) : (
                     "🌱"
@@ -244,7 +216,7 @@ function Garden({ p, save }) {
 const initial = () => ({
   profiles: [profile()],
   index: 0,
-  opt: { size: 1, rate: 0.85, fx: true },
+  opt: { size: 1, rate: 1, fx: true },
   start: dayIndex(),
 });
 function App({ data, error }) {
@@ -254,7 +226,7 @@ function App({ data, error }) {
     [step, P] = state(0),
     [game, G] = state(0),
     [prayer, A] = state(0),
-    [fact, F] = state(false),
+    [mapStart, setMapStart] = state(null),
     [warn, W] = state(error),
     [name, N] = state(""),
     [gate, B] = state(""),
@@ -271,7 +243,7 @@ function App({ data, error }) {
     return () => clearInterval(timer);
   }, [day]);
   const active =
-    route === "read" || route === "reward"
+    route === "read" || route === "reward" || route === "challenge"
       ? 1
       : route === "game"
         ? 3
@@ -289,7 +261,8 @@ function App({ data, error }) {
   function go(r) {
     N("");
     R(r);
-    F(false);
+    if (r === 1)
+      setMapStart(route === "read" || route === "reward" ? s.world : null);
     B("");
     U(11 + Math.floor(Math.random() * 16));
     window.scrollTo(0, 0);
@@ -303,7 +276,7 @@ function App({ data, error }) {
     go("read");
   }
   async function finish() {
-    await save({ ...earn(p, "done", s.id), last: null });
+    await save({ ...award(p, s, stories), last: null });
     go("reward");
   }
   function pray(i) {
@@ -319,7 +292,7 @@ function App({ data, error }) {
     if (opt.music && !opt.quiet) {
       let i = 0;
       const timer = setInterval(() => {
-        if (!document.hidden && !voice?.speaking)
+        if (!document.hidden && !speaking())
           note([262, 330, 392, 494, 440, 392, 330, 294][i++ % 8]);
       }, 1500);
       return () => clearInterval(timer);
@@ -329,6 +302,10 @@ function App({ data, error }) {
   const complete = p.done.length,
     mission = p.missions.includes(day),
     last = stories.find((x) => x.id === p.last?.[0]);
+  const upcoming = stories.find((x) => !p.done.includes(x.id));
+  const next = last || upcoming || today;
+  const count = stories.flatMap((x) => medals(p, x)).filter(Boolean).length;
+  const missing = s.scenes.findIndex((_, i) => !p.seeds?.[s.id]?.includes(i));
   const progress = (
     <>
       <div className="row">
@@ -347,7 +324,14 @@ function App({ data, error }) {
   return (
     <div
       onClick={(e) => {
-        if (e.target.closest("button") && opt.fx && !opt.quiet) note(587);
+        if (
+          e.target.closest("button") &&
+          !e.target.closest(".narration") &&
+          !speaking() &&
+          opt.fx &&
+          !opt.quiet
+        )
+          note(587);
       }}
     >
       <header>
@@ -401,35 +385,55 @@ function App({ data, error }) {
               <Seed />
               <div>
                 <h1>Olá, {p.name === "Visitante" ? "amiguinho" : p.name}!</h1>
-                <span>Vamos aprender com Jesus hoje?</span>
+                <span>Vamos explorar o mapa?</span>
               </div>
+              <button className="score" onClick={() => go(1)}>
+                <Star fill="#ffc633" />
+                {count}
+              </button>
               <button onClick={() => go(2)}>
                 <Flower2 />
                 {complete} {complete === 1 ? "flor" : "flores"}
               </button>
             </div>
             <div className="hero">
-              <Scene hero id={today.art} />
+              <Scene hero id={next.art} />
               <div className="copy">
                 <b className="tag">
-                  <Sun size={19} /> Historinha do dia
+                  <Map size={19} /> Mundo {next.world + 1} • Fase{" "}
+                  {stories.indexOf(next) + 1}
                 </b>
-                <h1>{today.title}</h1>
+                <h1>{next.title}</h1>
                 <button
                   className="primary"
-                  onClick={() => read(today, last === today ? p.last[1] : 0)}
+                  onClick={() => read(next, last ? p.last[1] : 0)}
                 >
                   <Play fill="currentColor" size={20} />
-                  {last === today ? "Continuar" : "Começar história"}
+                  {last
+                    ? "Continuar"
+                    : upcoming
+                      ? "Jogar fase"
+                      : "Jogar de novo"}
                 </button>
               </div>
             </div>
-            {last && last !== today && (
-              <button className="wide" onClick={() => read(last, p.last[1])}>
-                Continuar • {last.title}
-                <ChevronRight />
-              </button>
-            )}
+            <button className="mapLink" onClick={() => go(1)}>
+              <Map />
+              <div>
+                Mapa da aventura
+                <small>
+                  {worlds[next.world]} • {complete}/{stories.length} fases
+                </small>
+              </div>
+              <span>
+                {prizes.map((v, i) => (
+                  <b key={i} className={p.worlds?.includes(i) ? "won" : ""}>
+                    {v}
+                  </b>
+                ))}
+              </span>
+              <ChevronRight />
+            </button>
             <h2 className="explore">Para hoje</h2>
             <div className="cards">
               {[
@@ -457,62 +461,47 @@ function App({ data, error }) {
                 </button>
               ))}
             </div>
-            <button className="journey" onClick={() => go(1)}>
-              {progress}
+            <button
+              className="wide daily"
+              onClick={() => read(today, last === today ? p.last[1] : 0)}
+            >
+              <BookOpen /> Historinha do dia • {today.title}
+              <ChevronRight />
             </button>
             <footer>Pequenas histórias, grandes ensinamentos.</footer>
           </>
         )}
         {route === 1 && (
-          <>
-            {progress}
-            {worlds.map((w, i) => (
-              <section key={w}>
-                <b>Mundo {i + 1}</b>
-                <h2>{w}</h2>
-                {stories
-                  .filter((x) => x.world === i)
-                  .map((x) => (
-                    <button
-                      className="wide"
-                      key={x.id}
-                      onClick={() => read(x, last === x ? p.last[1] : 0)}
-                    >
-                      <Scene id={x.art} />
-                      <div>
-                        {x.title}
-                        <small>
-                          {x.age} anos • {x.value}
-                        </small>
-                      </div>
-                      {p.done.includes(x.id) ? (
-                        <Check aria-label="Concluída" />
-                      ) : (
-                        <ChevronRight />
-                      )}
-                    </button>
-                  ))}
-              </section>
-            ))}
-          </>
+          <Trail p={p} next={next} start={mapStart ?? next.world} read={read} />
+        )}
+        {route === "challenge" && (
+          <Challenge
+            s={s}
+            back={() => go("reward")}
+            win={() => {
+              save({ ...p, bonus: [...new Set([...(p.bonus || []), s.id])] });
+              go("reward");
+            }}
+          />
         )}
         {route === "read" && (
           <section className="reader">
+            <div className="row">
+              <b>Fase {stories.indexOf(s) + 1}</b>
+              <Stars p={p} s={s} />
+            </div>
             <h1>{s.title}</h1>
             <small>
               {s.ref} • {s.age} anos • {s.goal}
             </small>
             {step < s.scenes.length ? (
               <>
-                <button
-                  className="picture"
-                  aria-label="Descobrir curiosidade"
-                  onClick={() => F(!fact)}
-                >
-                  <Scene id={s.art} step={step} />
-                  <span>?</span>
-                </button>
-                {fact && <p>{s.fact}</p>}
+                <Discovery
+                  s={s}
+                  p={p}
+                  step={step}
+                  catchSeed={() => save(collect(p, s, step))}
+                />
                 <h2 aria-live="polite">{s.scenes[step]}</h2>
                 <Listen key={step} text={s.scenes[step]} opt={opt} />
               </>
@@ -539,14 +528,36 @@ function App({ data, error }) {
         {route === "reward" && (
           <section className="center">
             <Seed mood={1} />
+            <Stars p={p} s={s} />
             <h1>Você cultivou a {s.reward}!</h1>
+            {p.worlds?.includes(s.world) && (
+              <p>
+                {prizes[s.world]} Mundo completo! {prizeNames[s.world]} no
+                jardim.
+              </p>
+            )}
+            <button className="primary" onClick={() => go("challenge")}>
+              {p.bonus?.includes(s.id)
+                ? "⭐ Repetir desafio"
+                : "⭐ Jogar desafio"}
+            </button>
+            {missing >= 0 && (
+              <button onClick={() => read(s, missing)}>
+                🌱 Buscar sementes
+              </button>
+            )}
+            {upcoming ? (
+              <button onClick={() => read(upcoming)}>
+                Próxima fase <ChevronRight />
+              </button>
+            ) : (
+              <button onClick={() => go(1)}>Voltar ao mapa</button>
+            )}
             <p>{s.reflection}</p>
             <Listen opt={opt} text={s.reflection + " " + s.mission} />
             <h2>Missão de bondade</h2>
             <p>{s.mission}</p>
-            <button className="primary" onClick={() => go(2)}>
-              Ver meu jardim
-            </button>
+            <button onClick={() => go(2)}>Ver meu jardim</button>
           </section>
         )}
         {route === 2 && <Garden p={p} save={save} />}
@@ -583,20 +594,30 @@ function App({ data, error }) {
         )}
         {route === 3 && (
           <>
-            <h1>Atividades</h1>
-            {games.map((g, i) => (
-              <button
-                className="wide"
-                key={g}
-                onClick={() => {
-                  G(i);
-                  go("game");
-                }}
-              >
-                {["😊", "🃏", "🎨", "🧩", "📖", "🔗", "👤", "💛", "🔎"][i]} {g}
-                {p.games.includes(i) ? <Check /> : <ChevronRight />}
-              </button>
-            ))}
+            <div className="row">
+              <h1>Atividades</h1>
+              <b className="tag">
+                🦋 {p.games.length}/{games.length}
+              </b>
+            </div>
+            <div className="arcade">
+              {games.map((g, i) => (
+                <button
+                  className={p.games.includes(i) ? "played" : ""}
+                  key={g}
+                  onClick={() => {
+                    G(i);
+                    go("game");
+                  }}
+                >
+                  <span>
+                    {["😊", "🃏", "🎨", "🧩", "📖", "🔗", "👤", "💛", "🔎"][i]}
+                  </span>{" "}
+                  {g}
+                  {p.games.includes(i) && <Check aria-label="Concluída" />}
+                </button>
+              ))}
+            </div>
             <button className="wide" onClick={() => pray(daily)}>
               🙏 Orações
             </button>
@@ -761,7 +782,16 @@ const root = createRoot(document.querySelector("#root"));
 get("garden")
   .then((data) => {
     let d = data || initial();
-    if (!data)
+    if (data)
+      d = {
+        ...d,
+        profiles: d.profiles.map((profile) =>
+          stories
+            .filter((s) => profile.done.includes(s.id))
+            .reduce((p, s) => award(p, s, stories), profile),
+        ),
+      };
+    if (!data || JSON.stringify(d.profiles) !== JSON.stringify(data.profiles))
       set("garden", d).catch(() =>
         root.render(<App key="error" data={d} error />),
       );
