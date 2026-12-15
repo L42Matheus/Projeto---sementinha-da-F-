@@ -191,13 +191,27 @@ export function Scene({ id = "ovelha", step = 3, hero = false }) {
       className="scene"
       role="img"
       aria-label={
-        garden
-          ? "Colinas verdes e flores"
-          : sheep
-            ? "Ovelhinha nas colinas" + (solo ? "" : " com seu pastor")
-            : storm
-              ? "Barco entre ondas"
-              : "Paisagem da história"
+        id === "moeda"
+          ? [
+              "Mulher contando nove moedas de prata",
+              "Mulher com lamparina e vassoura",
+              "Uma moeda brilha no chão",
+              "Vizinhas comemorando juntas",
+            ][step]
+          : id === "mostarda"
+            ? [
+                "Jesus mostra uma semente de mostarda",
+                "Uma pequena muda no campo",
+                "Uma grande árvore",
+                "Pássaros nos galhos da árvore",
+              ][step]
+            : garden
+              ? "Colinas verdes e flores"
+              : sheep
+                ? "Ovelhinha nas colinas" + (solo ? "" : " com seu pastor")
+                : storm
+                  ? "Barco entre ondas"
+                  : "Paisagem da história"
       }
       viewBox={hero ? "0 0 1000 326" : "460 0 540 326"}
       preserveAspectRatio="xMaxYMid slice"
@@ -276,7 +290,117 @@ export function Scene({ id = "ovelha", step = 3, hero = false }) {
             <Sheep />
           </g>
         ))}
-      {!garden && (
+      {id === "moeda" && (
+        <g>
+          <rect x="455" width="550" height="326" fill="#ffe1ac" />
+          <path d="M455 238H1000V330H455Z" fill="#ca8356" />
+          <rect
+            x="512"
+            y="30"
+            width="130"
+            height="135"
+            rx="60"
+            fill="#a2dcee"
+            stroke="#995634"
+            strokeWidth="10"
+          />
+          <path d="M577 30V165M510 104H647" stroke="#995634" strokeWidth="8" />
+          <g transform="translate(780 118) scale(1.18)">
+            <Person beard={false} robe="#bc9be9" mood={[4, 0, 1, 1][step]} />
+          </g>
+          {step === 0 && (
+            <g>
+              <rect
+                x="493"
+                y="191"
+                width="204"
+                height="103"
+                rx="15"
+                fill="#905033"
+              />
+              {Array.from({ length: 9 }, (_, i) => (
+                <circle
+                  key={i}
+                  cx={520 + (i % 5) * 37}
+                  cy={219 + Math.floor(i / 5) * 45}
+                  r="15"
+                  fill="#f5faFF"
+                  stroke="#96a2ae"
+                  strokeWidth="4"
+                />
+              ))}
+            </g>
+          )}
+          {step === 1 && (
+            <>
+              <text x="625" y="217" fontSize="80">
+                🪔
+              </text>
+              <text x="838" y="277" fontSize="124">
+                🧹
+              </text>
+            </>
+          )}
+          {step === 2 && (
+            <g transform="translate(647 268)">
+              <circle r="45" fill="#ffe178" />
+              <circle r="31" stroke="#8194ac" strokeWidth="5" fill="white" />
+              <text x="-70" y="-21" fontSize="51">
+                ✨
+              </text>
+            </g>
+          )}
+          {step === 3 &&
+            [632, 922].map((x, i) => (
+              <g key={x} transform={"translate(" + x + " 156) scale(.93)"}>
+                <Person
+                  beard={false}
+                  robe={i ? "#f6ba4c" : "#79d8ca"}
+                  mood={1}
+                />
+              </g>
+            ))}
+        </g>
+      )}
+      {id === "mostarda" && (
+        <g>
+          <g transform="translate(650 136) scale(1.1)">
+            <Person robe={step ? "#ffe2a8" : "#fff"} mood={step > 1 ? 1 : 0} />
+          </g>
+          {step === 0 ? (
+            <g>
+              <circle
+                cx="774"
+                cy="154"
+                r="53"
+                fill="#fff8db"
+                stroke="#d9a351"
+                strokeWidth="4"
+              />
+              <circle cx="774" cy="154" r="12" fill="#bd771c" />
+            </g>
+          ) : step === 1 ? (
+            <text x="731" y="263" fontSize="78">
+              🌱
+            </text>
+          ) : (
+            <g transform="translate(826 276) scale(1.46)">
+              <Tree />
+            </g>
+          )}
+          {step === 3 && (
+            <>
+              <text x="755" y="157" fontSize="61">
+                🐦
+              </text>
+              <text x="840" y="119" fontSize="59">
+                🪺
+              </text>
+            </>
+          )}
+        </g>
+      )}
+      {!garden && id !== "moeda" && id !== "mostarda" && (
         <>
           <ellipse
             cx="751"
@@ -368,6 +492,7 @@ export function Scene({ id = "ovelha", step = 3, hero = false }) {
             />
           ))
         : id !== "barco" &&
+          id !== "moeda" &&
           Array.from({ length: 41 }, (_, i) => {
             let x = 430 + i * 15,
               y = 235 + ((i * 47) % 100);

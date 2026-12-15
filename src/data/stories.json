@@ -218,5 +218,53 @@
     "mission": "Escolha uma tarefa simples para fazer em família.",
     "fact": "A base de uma casa se chama fundação.",
     "reward": "Flor da esperança"
+  },
+  {
+    "id": "moeda",
+    "world": 4,
+    "title": "A moeda perdida",
+    "ref": "Lucas 15, 8–10",
+    "value": "alegria",
+    "goal": "Celebrar com os amigos",
+    "age": "4+",
+    "art": "moeda",
+    "scenes": [
+      "Uma mulher tinha dez moedas de prata. Ao contar, só encontrou nove.",
+      "Ela acendeu uma lamparina e varreu a casa com cuidado.",
+      "De repente, viu um brilho no chão. Era a moeda perdida!",
+      "Ela chamou as amigas e as vizinhas para comemorar com ela."
+    ],
+    "question": "O que a mulher fez quando encontrou a moeda?",
+    "options": [
+      "Chamou as amigas",
+      "Apagou todas as luzes",
+      "Saiu para comprar pão"
+    ],
+    "reflection": "Jesus contou que Deus também se alegra quando alguém volta para perto dele. Com quem você divide suas alegrias?",
+    "mission": "Conte a alguém uma coisa boa que aconteceu hoje.",
+    "fact": "A lamparina era uma pequena luz que ajudava a enxergar no escuro.",
+    "reward": "Flor da alegria"
+  },
+  {
+    "id": "mostarda",
+    "world": 4,
+    "title": "O grão de mostarda",
+    "ref": "Mateus 13, 31–32",
+    "value": "acolhimento",
+    "goal": "Descobrir o valor dos pequenos gestos",
+    "age": "4+",
+    "art": "mostarda",
+    "scenes": [
+      "Jesus contou uma história sobre uma sementinha de mostarda.",
+      "Um homem plantou o pequeno grão em seu campo.",
+      "A planta cresceu tanto que parecia uma árvore!",
+      "Os passarinhos vieram fazer seus ninhos entre os galhos."
+    ],
+    "question": "Quem encontrou abrigo nos galhos?",
+    "options": ["Os passarinhos", "Os peixinhos", "As ovelhas"],
+    "reflection": "Jesus comparou o Reino dos Céus a essa pequena semente. Que gesto pequeno pode fazer alguém se sentir bem?",
+    "mission": "Abra espaço na roda para mais alguém brincar.",
+    "fact": "Dentro de uma semente há uma plantinha bem pequena que pode crescer.",
+    "reward": "Flor do acolhimento"
   }
 ]

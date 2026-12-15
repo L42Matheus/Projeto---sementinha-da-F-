@@ -2,7 +2,7 @@
 
 Pequenas histórias, grandes ensinamentos.
 
-PWA em português para famílias. Dez adaptações bíblicas, quatro mundos, missões, seis orações, atividades e jardim pessoal. O dia de instalação abre com A ovelhinha perdida. A seleção diária avança à meia-noite local. A tela inicial prioriza a última fase aberta ou a próxima fase da aventura. Todas as histórias estão disponíveis desde o começo.
+PWA em português para famílias. Doze adaptações bíblicas, cinco mundos, missões, seis orações, atividades e jardim pessoal. O dia de instalação abre com A ovelhinha perdida. A seleção diária avança à meia-noite local. A tela inicial prioriza a última fase aberta ou a próxima fase da aventura. Todas as histórias estão disponíveis desde o começo.
 
 ## Executar
 
@@ -24,7 +24,7 @@ Conecte o repositório na branch main em um serviço Railway. O Dockerfile execu
 
 ## Limites e validações pendentes
 
-Os 76 arquivos MP3 em public/audio foram sintetizados previamente em português com a voz F5 do [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)). A edição de entonação foi feita com Praat e o volume foi normalizado com FFmpeg. Os arquivos são distribuídos com o aplicativo. A síntese não roda no aparelho. O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
+Os 90 arquivos MP3 em public/audio foram sintetizados previamente em português com a voz F5 do [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)). A edição de entonação foi feita com Praat e o volume foi normalizado com FFmpeg. Os arquivos são distribuídos com o aplicativo. A síntese não roda no aparelho. O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
 
 ## Licenças de terceiros
 
@@ -33,4 +33,4 @@ React, React DOM, Vite e Prettier usam MIT. Lucide React usa ISC e inclui ícone
 
 ## Mapa da aventura
 
-O mapa deixa os quatro mundos abertos. Cada fase rende uma estrela pela pergunta, outra por encontrar todos os brotos e a terceira pelo desafio de figuras configurado em src/data/quests.json. As recompensas de mundo são concedidas quando todas as perguntas daquele mundo forem concluídas. O perfil preserva as conquistas anteriores. Para incluir um desafio, use o identificador da história com a instrução, a figura-alvo, cinco distratores e o nome acessível do alvo.
+O mapa deixa os cinco mundos abertos. Cada fase rende uma estrela pela pergunta, outra por encontrar todos os brotos e a terceira pelo desafio de figuras configurado em src/data/quests.json. As recompensas de mundo são concedidas quando todas as perguntas daquele mundo forem concluídas. O perfil preserva as conquistas anteriores. Para incluir um desafio, use o identificador da história com a instrução, a figura-alvo, cinco distratores e o nome acessível do alvo.
