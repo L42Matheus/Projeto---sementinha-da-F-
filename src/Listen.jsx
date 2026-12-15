@@ -31,6 +31,7 @@ export default function Listen({ text, opt }) {
         return;
       }
       if (restart) player.currentTime = 0;
+      player.preservesPitch = true;
       player.playbackRate = opt.rate;
       player.play().catch((e) => {
         if (e.name !== "AbortError") setStatus("Tentar ouvir novamente");
@@ -74,6 +75,7 @@ export default function Listen({ text, opt }) {
       <button aria-label="Ouvir novamente" onClick={() => play(true)}>
         <RotateCcw />
       </button>
+      <small className="voice-credit">Narração gerada por IA</small>
     </div>
   );
 }

@@ -704,3 +704,10 @@ input[type="checkbox"] {
     left: 12%;
   }
 }
+
+.narration .voice-credit {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  margin: 0;
+  text-align: center;
+}

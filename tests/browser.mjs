@@ -1,3 +1,4 @@
+import clips from "../src/data/audio.json" with { type: "json" };
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 process.env.PORT = "4176";
@@ -61,6 +62,33 @@ try {
     );
   });
   await p.context().setOffline(true);
+  // Exercise the service worker with every narration, including range requests.
+  const broken = await p.evaluate(async (paths) => {
+    const context = new OfflineAudioContext(1, 1, 44100);
+    const failures = [];
+    for (const path of paths) {
+      try {
+        const response = await fetch(path);
+        const track = await context.decodeAudioData(
+          await response.arrayBuffer(),
+        );
+        if (
+          track.duration < 1 ||
+          track.duration > 30 ||
+          !track.getChannelData(0).some((v) => Math.abs(v) > 0.05)
+        )
+          failures.push(path);
+      } catch {
+        failures.push(path);
+      }
+    }
+    const range = await fetch(paths[0], { headers: { Range: "bytes=0-31" } });
+    if (range.status !== 206 || (await range.arrayBuffer()).byteLength !== 32)
+      failures.push("range");
+    return failures;
+  }, Object.values(clips));
+  assert.deepEqual(broken, []);
+
   await p.reload();
   await click("Jogar fase");
   await click("Ouvir");
