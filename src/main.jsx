@@ -476,6 +476,7 @@ function App({ data, error }) {
         )}
         {route === "challenge" && (
           <Challenge
+            opt={opt}
             s={s}
             back={() => go("reward")}
             win={() => {
@@ -625,6 +626,7 @@ function App({ data, error }) {
         )}
         {route === "game" && (
           <Game
+            opt={opt}
             id={game}
             read={read}
             win={() => save(earn(p, "games", game))}

@@ -65,3 +65,15 @@ test("catálogo narrado completo na ordem das opções", () => {
       line,
     );
 });
+import instructions from "../src/data/instructions.json" with { type: "json" };
+import quests from "../src/data/quests.json" with { type: "json" };
+test("todas as atividades e desafios têm instruções gravadas", () => {
+  assert.equal(instructions.length, extras.games.length);
+  for (const [id, lines] of instructions.entries()) {
+    assert.equal(lines.length, id >= 5 ? 2 : 1);
+    for (const line of lines)
+      assert.ok(statSync("public" + clips[line]).size > 3000);
+  }
+  for (const s of stories)
+    assert.ok(statSync("public" + clips[quests[s.id][0]]).size > 3000);
+});

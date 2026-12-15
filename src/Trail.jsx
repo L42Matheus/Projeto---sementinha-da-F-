@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Star, ChevronLeft, ChevronRight, Check, Map } from "lucide-react";
 import { Seed, Scene } from "./art";
 import { medals } from "./model";
+import Listen from "./Listen";
 import quests from "./data/quests.json";
 import books from "./data/stories.json";
 import { worlds } from "./data/extras.json";
@@ -129,7 +130,7 @@ export function Trail({ p, next, read, start }) {
     </div>
   );
 }
-export function Challenge({ s, win, back }) {
+export function Challenge({ s, win, back, opt }) {
   const [prompt, target, ...others] = quests[s.id] || quests.semeador;
   const label = others.pop();
   const n = s.id === "paes" ? 5 : 3;
@@ -150,6 +151,7 @@ export function Challenge({ s, win, back }) {
     <section className="center">
       <Seed />
       <h2>{prompt}</h2>
+      <Listen text={prompt} opt={opt} label="Ouvir instruções" />
       <b>
         {target} {found.length} de {n}
       </b>

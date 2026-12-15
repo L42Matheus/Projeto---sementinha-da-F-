@@ -14,6 +14,19 @@ try {
   await p.waitForSelector(".hero");
   await p.evaluate(() => navigator.serviceWorker.ready);
   const click = (s) => p.getByText(s, { exact: true }).first().click();
+  async function hearInstruction(path) {
+    await click("Ouvir instruções");
+    await p.waitForFunction(
+      () => document.querySelector("audio").currentTime > 0.1,
+    );
+    assert.equal(
+      await p.locator("audio").getAttribute("src"),
+      "/audio/" + path + ".mp3",
+    );
+    await click("Pausar");
+    await click("Continuar áudio");
+    await p.getByLabel("Ouvir novamente").click();
+  }
   await click("Mapa");
   await p.locator(".stage.current").click();
   await click("Ouvir");
@@ -98,6 +111,15 @@ try {
   await click("Jardim");
   await p.locator(".plots button").nth(3).click();
   await click("Atividades");
+  for (let id = 0; id < 9; id++) {
+    await p.locator(".arcade button").nth(id).click();
+    await hearInstruction("jogo-" + id + "-0");
+    if (id !== 0) {
+      await click("Desafio");
+      await hearInstruction("jogo-" + id + "-" + (id >= 5 ? 1 : 0));
+    }
+    await p.locator("nav").getByText("Atividades").click();
+  }
   await p.getByText("Quebra-cabeça").click();
   for (let i of [1, 3, 0, 2]) await p.locator(".puzzle button").nth(i).click();
   await click("Brincar de novo");

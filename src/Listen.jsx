@@ -8,7 +8,7 @@ export function speaking() {
     [...document.querySelectorAll("audio")].some((a) => !a.paused)
   );
 }
-export default function Listen({ text, opt }) {
+export default function Listen({ text, opt, label = "Ouvir" }) {
   const [status, setStatus] = useState("Ouvir");
   const audio = useRef(null);
   const src = clips[text];
@@ -70,7 +70,7 @@ export default function Listen({ text, opt }) {
       )}
       <button onClick={() => play()}>
         {status === "Pausar" ? <Pause /> : <Volume2 />}
-        {status}
+        {status === "Ouvir" ? label : status}
       </button>
       <button aria-label="Ouvir novamente" onClick={() => play(true)}>
         <RotateCcw />

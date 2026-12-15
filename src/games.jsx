@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { games, feelings } from "./data/extras.json";
 import stories from "./data/stories.json";
+import Listen from "./Listen";
+import instructions from "./data/instructions.json";
 import { Seed, Scene } from "./art";
-export default function Game({ id, read, win }) {
+export default function Game({ id, read, win, opt }) {
   const [level, L] = useState(0),
     [round, R] = useState(0);
   return (
@@ -19,13 +21,15 @@ export default function Game({ id, read, win }) {
       )}
       <Round
         key={level + "-" + round}
-        {...{ id, level, read, win }}
+        {...{ id, level, read, win, opt }}
         reset={() => R(round + 1)}
       />
     </section>
   );
 }
-function Round({ id, level, read, win, reset }) {
+function Round({ id, level, read, win, reset, opt }) {
+  const text = instructions[id][level] ?? instructions[id][0];
+  const narration = <Listen text={text} opt={opt} label="Ouvir instruções" />;
   const [picked, P] = useState([]),
     [result, S] = useState(false),
     [hint, H] = useState(""),
@@ -56,7 +60,8 @@ function Round({ id, level, read, win, reset }) {
   if (id === 0)
     return (
       <>
-        <h2>Como você se sente hoje?</h2>
+        <h2>{text}</h2>
+        {narration}
         <div className="choices">
           {feelings.map(([t, , m], i) => (
             <button
@@ -128,9 +133,14 @@ function Round({ id, level, read, win, reset }) {
     }[id] || [];
   return (
     <>
+      {id <= 4 && (
+        <>
+          <p>{text}</p>
+          {narration}
+        </>
+      )}
       {id === 1 && (
         <>
-          <p>Vire duas cartas e encontre os pares.</p>
           <div className="choices">
             {deck.map((v, i) => (
               <button
@@ -162,7 +172,6 @@ function Round({ id, level, read, win, reset }) {
       )}
       {id === 2 && (
         <>
-          <p>Escolha uma cor e pinte todas as pétalas.</p>
           {["#ff7c66", "#8869c6", "#77bf44", "#5baadd"].map((c, i) => (
             <button
               key={c}
@@ -195,10 +204,6 @@ function Round({ id, level, read, win, reset }) {
       )}
       {id === 3 && (
         <>
-          <p>
-            Monte a cena. Escolha as peças da esquerda para a direita, de cima
-            para baixo.
-          </p>
           <div className="puzzle">
             {[0, 1, 2, 3].map((i) => (
               <button
@@ -237,7 +242,6 @@ function Round({ id, level, read, win, reset }) {
       )}
       {id === 4 && (
         <>
-          <p>O que veio primeiro? Escolha na ordem da história.</p>
           {[2, 0, 3, 1].map((i) => (
             <button
               className="wide"
@@ -258,6 +262,7 @@ function Round({ id, level, read, win, reset }) {
       {q && (
         <>
           <h2>{q}</h2>
+          {narration}
           {[1, 2, 0].slice(level ? 0 : 1).map((i) => (
             <button
               className="wide"

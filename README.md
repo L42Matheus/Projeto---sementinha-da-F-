@@ -8,6 +8,12 @@ PWA em português para famílias. Dez adaptações bíblicas, quatro mundos, mis
 
 Use Node.js 24 com npm. Rode `npm ci` e `npm run dev`. Para produção rode `npm run build` e `npm start` (porta 8080 ou PORT). Use `npm test` para as regras e, após o build, `npm run e2e` com Google Chrome instalado. O teste abre um navegador temporário isolado, usa a porta local 4176 e simula queda de rede. Para verificar a publicação use `URL=https://seu-dominio npm run e2e`.
 
+### Instruções faladas
+
+Em Atividades e nos desafios de cada fase, toque em **Ouvir instruções**. A narração segue a velocidade escolhida em Acessibilidade e pode ser pausada ou repetida. A mudança de nível ou de tela interrompe a fala. O áudio começa apenas por escolha da criança.
+
+As instruções ficam em src/data/instructions.json, na ordem de games em extras.json. Um trecho serve aos dois níveis quando o enunciado é igual. Nos desafios a narração usa o primeiro campo de cada entrada em quests.json. Ao trocar perguntas ou figuras, confira também a ordem das opções faladas.
+
 ## Arquitetura e conteúdo
 
 O [Frank Korean](https://github.com/akitaonrails/frank-korean) usa Hugo, histórias ordenadas com metadados de nível e idade, áudio por trecho, ajuda por toque, perguntas de recuperação e vocabulário no navegador. Aqui o leitor em React e JavaScript usa cenas curtas, curiosidades, perguntas e revisitas livres. Nenhum conteúdo, tema ou código daquela obra foi incorporado.
@@ -24,7 +30,7 @@ Conecte o repositório na branch main em um serviço Railway. O Dockerfile execu
 
 ## Limites e validações pendentes
 
-Os 76 arquivos MP3 em public/audio foram sintetizados previamente em português com a voz F5 do [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)). A edição de entonação foi feita com Praat e o volume foi normalizado com FFmpeg. Os arquivos são distribuídos com o aplicativo. A síntese não roda no aparelho. O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
+Os 99 arquivos MP3 em public/audio foram sintetizados previamente em português com a voz F5 do [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)). A edição de entonação foi feita com Praat e o volume foi normalizado com FFmpeg. Os arquivos são distribuídos com o aplicativo. A síntese não roda no aparelho. O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
 
 ## Licenças de terceiros
 
