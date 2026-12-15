@@ -36,14 +36,22 @@ try {
   await click("Pausar");
   await click("Continuar áudio");
   await p.getByLabel("Ouvir novamente").click();
-  await p.getByLabel("Colher semente").click();
+  for (let i = 0; i < 3; i++) await p.locator(".action").nth(i).click();
   await click("Avançar");
   await p.getByText("2/5", { exact: true }).waitFor();
   await p.reload();
   await click("Continuar");
   await p.getByText("2/5", { exact: true }).waitFor();
   for (let i = 0; i < 3; i++) {
-    await p.getByLabel("Colher semente").click();
+    await p.getByText(i + 2 + "/5", { exact: true }).waitFor();
+    if (i === 0) await p.getByLabel("Arbusto 2").click();
+    if (i === 1)
+      for (let n = 0; n < 3; n++) await p.locator(".action").nth(n).click();
+    if (i === 2) {
+      await p.locator(".action").click();
+      await p.locator(".destinationSpot").click();
+    }
+    await p.locator(".success").waitFor();
     await click("Avançar");
   }
   await click("Foi dormir");
@@ -108,6 +116,7 @@ try {
   await p.waitForFunction(
     () => document.querySelector("audio").currentTime > 0.1,
   );
+  await click("Mapa");
   await click("Jardim");
   await p.locator(".plots button").nth(3).click();
   await click("Atividades");

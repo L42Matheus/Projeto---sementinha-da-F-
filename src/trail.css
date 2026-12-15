@@ -197,32 +197,6 @@
   border-radius: 15px;
   padding: 4px;
 }
-.reader .picture {
-  border-radius: 20px;
-  margin-top: 14px;
-}
-.picture .hiddenSeed {
-  position: absolute;
-  translate: -50% -50%;
-  padding: 4px;
-  min-width: 46px;
-  font-size: 1.5rem;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px #ffcf44;
-  background: #fffbd9;
-}
-.hiddenSeed:disabled {
-  opacity: 1;
-  color: green;
-}
-.task {
-  font-size: 0.95rem;
-  margin-top: 12px;
-  color: #246640;
-}
-.task b {
-  white-space: nowrap;
-}
 .hunt {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -236,7 +210,6 @@
   padding: 9px;
 }
 .contrast .stageName,
-.contrast .task,
 .contrast .destination {
   color: black;
   background: white;
@@ -330,9 +303,6 @@ nav {
 }
 .current .island {
   background: #ffda68;
-}
-.hiddenSeed:enabled {
-  border: 2px solid white;
 }
 .arcade {
   display: grid;

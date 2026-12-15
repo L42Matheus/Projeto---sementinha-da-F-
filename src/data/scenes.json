@@ -1,0 +1,116 @@
+{
+  "ovelha": [
+    ["Toque nas três ovelhinhas para contar.", "Três amigas do rebanho!"],
+    [
+      "Espie atrás dos arbustos. Onde está a ovelhinha?",
+      "Você encontrou a ovelhinha!"
+    ],
+    ["Guie o pastor pelas pegadas, em ordem.", "O pastor chegou bem perto!"],
+    ["Leve a ovelhinha até o pastor.", "Juntos outra vez!"]
+  ],
+  "criancas": [
+    ["Leve as duas crianças até Jesus.", "As crianças chegaram!"],
+    ["Toque nos amigos para abrir caminho.", "Agora todos podem passar!"],
+    ["Toque em Jesus para chamar as crianças.", "Tem espaço para todo mundo!"],
+    ["Dê um coração a cada criança.", "Cada criança recebeu carinho!"]
+  ],
+  "pastor": [
+    [
+      "Abra a porteira e depois toque no pastor.",
+      "O pastor entrou no cercado!"
+    ],
+    [
+      "Toque em cada ovelha para descobrir o nome dela.",
+      "Mel, Floquinho e Lua ouviram o pastor!"
+    ],
+    [
+      "Toque no pastor e chame as ovelhas para o pasto.",
+      "Todas seguiram a voz do pastor!"
+    ],
+    ["Leve as ovelhas para dentro do cercado.", "O rebanho está seguro!"]
+  ],
+  "viajante": [
+    [
+      "Encontre o viajante que precisa de ajuda.",
+      "Você percebeu quem precisava de ajuda!"
+    ],
+    [
+      "Toque nos dois viajantes para ver o que fazem.",
+      "Eles passaram. Quem vai parar?"
+    ],
+    ["Leve o curativo até o viajante.", "O samaritano cuidou da ferida!"],
+    ["Siga as pegadas até a hospedaria.", "O viajante pode descansar!"]
+  ],
+  "paes": [
+    [
+      "Toque nas pessoas para acomodá-las na grama.",
+      "Todos estão prontos para comer!"
+    ],
+    ["Toque nos cinco pães e nos dois peixinhos.", "Cinco pães e dois peixes!"],
+    ["Reparta os pães entre as crianças.", "Todos receberam sua parte!"],
+    ["Recolha os pedaços de pão no cesto.", "Nada foi desperdiçado!"]
+  ],
+  "zaqueu": [
+    ["Onde está Zaqueu? Procure atrás das pessoas.", "Ali está ele!"],
+    [
+      "Ajude Zaqueu a subir pelos três galhos.",
+      "Agora ele consegue ver Jesus!"
+    ],
+    [
+      "Toque em Jesus e depois em Zaqueu para ele descer.",
+      "Zaqueu ouviu o convite!"
+    ],
+    [
+      "Leve as moedas de volta para a família.",
+      "Zaqueu começou a reparar o erro!"
+    ]
+  ],
+  "barco": [
+    ["Guie o barco de uma boia até a outra.", "Que passeio pelo lago!"],
+    [
+      "Toque nas nuvens para descobrir a tempestade.",
+      "As ondas cresceram com o vento!"
+    ],
+    ["Toque nos amigos e depois acorde Jesus.", "Os amigos pediram ajuda!"],
+    ["Toque em Jesus e acalme as ondas.", "O lago ficou tranquilo!"]
+  ],
+  "filho": [
+    ["Guie o filho pelas pegadas até a cidade.", "Ele chegou à cidade."],
+    [
+      "Toque na bolsa até as moedas acabarem.",
+      "A bolsa ficou vazia. Ele sentiu saudade."
+    ],
+    ["Qual caminho leva o filho para casa?", "Ele decidiu voltar para casa!"],
+    ["Leve o filho até o pai para um abraço.", "Um abraço de boas-vindas!"]
+  ],
+  "semeador": [
+    ["Plante uma semente em cada buraco.", "As sementes estão na terra!"],
+    [
+      "Toque nos pássaros para ver onde vão pousar.",
+      "Os pássaros acharam as sementes!"
+    ],
+    [
+      "Toque nas pedras e nos espinhos para investigar.",
+      "As raízes precisam de espaço."
+    ],
+    [
+      "Regue a plantinha três vezes e veja o que acontece.",
+      "A pequena semente deu frutos!"
+    ]
+  ],
+  "casa": [
+    [
+      "Monte a casa. Comece pela base e termine pelo telhado.",
+      "A casa está pronta!"
+    ],
+    [
+      "Em qual lugar a casa vai ficar mais firme?",
+      "A rocha dá uma base firme!"
+    ],
+    ["Toque nas nuvens para fazer chover.", "A areia cedeu com a chuva."],
+    [
+      "Aumente o vento três vezes para testar a casa.",
+      "A casa ficou firme na rocha!"
+    ]
+  ]
+}

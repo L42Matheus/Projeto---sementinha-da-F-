@@ -1,11 +1,5 @@
-import {
-  Trail,
-  Stars,
-  Challenge,
-  Discovery,
-  prizes,
-  prizeNames,
-} from "./Trail";
+import { Trail, Stars, Challenge, prizes, prizeNames } from "./Trail";
+import StoryPlay from "./Play";
 import { collect, award, medals } from "./model";
 import { Map, Star } from "lucide-react";
 
@@ -356,7 +350,10 @@ function App({ data, error }) {
           </div>
         </div>
       </header>
-      <main className="wrap" tabIndex="-1">
+      <main
+        className={route === "read" ? "wrap storyMode" : "wrap"}
+        tabIndex="-1"
+      >
         {warn && (
           <p role="alert">
             Não foi possível salvar neste navegador. O progresso pode ser
@@ -496,20 +493,18 @@ function App({ data, error }) {
               {s.ref} • {s.age} anos • {s.goal}
             </small>
             {step < s.scenes.length ? (
-              <>
-                <Discovery
-                  s={s}
-                  p={p}
-                  step={step}
-                  catchSeed={() => save(collect(p, s, step))}
-                />
-                <h2 aria-live="polite">{s.scenes[step]}</h2>
-                <Listen key={step} text={s.scenes[step]} opt={opt} />
-              </>
+              <StoryPlay
+                key={s.id + step}
+                s={s}
+                step={step}
+                opt={opt}
+                earned={p.seeds?.[s.id]?.includes(step)}
+                collect={() => save(collect(p, s, step))}
+              />
             ) : (
               <Quiz s={s} win={finish} opt={opt} />
             )}
-            <div className="row">
+            <div className="row controls">
               <button disabled={!step} onClick={() => read(s, step - 1)}>
                 <ArrowLeft />
                 Voltar
@@ -518,7 +513,12 @@ function App({ data, error }) {
                 {step + 1}/{s.scenes.length + 1}
               </b>
               {step < s.scenes.length && (
-                <button className="primary" onClick={() => read(s, step + 1)}>
+                <button
+                  className={
+                    p.seeds?.[s.id]?.includes(step) ? "primary" : "skip"
+                  }
+                  onClick={() => read(s, step + 1)}
+                >
                   Avançar
                   <ChevronRight />
                 </button>
@@ -801,4 +801,11 @@ get("garden")
   })
   .catch(() => root.render(<App data={initial()} error />));
 if (import.meta.env.PROD && "serviceWorker" in navigator)
-  navigator.serviceWorker.register("/sw.js");
+  navigator.serviceWorker
+    .register("/sw.js", { updateViaCache: "none" })
+    .then((reg) => {
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && navigator.onLine) reg.update().catch(() => {});
+      });
+    })
+    .catch(() => {});

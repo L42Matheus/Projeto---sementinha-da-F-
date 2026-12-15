@@ -77,3 +77,26 @@ test("todas as atividades e desafios têm instruções gravadas", () => {
   for (const s of stories)
     assert.ok(statSync("public" + clips[quests[s.id][0]]).size > 3000);
 });
+
+import { stages, animalNames } from "../src/stage.js";
+import scenes from "../src/data/scenes.json" with { type: "json" };
+test("há uma tarefa narrada por cena e as três ovelhas têm voz", () => {
+  for (const book of stories) {
+    const tasks = stages[book.id];
+    assert.equal(tasks.length, book.scenes.length);
+    for (const [i, t] of tasks.entries()) {
+      assert.ok(t.things.every((a) => a.label && a.art));
+      if (t.mode === "move")
+        assert.ok(
+          t.targets.length === 1 || t.targets.length >= t.things.length,
+        );
+      if (t.mode === "find") assert.ok(t.things[t.correct]);
+      const [task, success] = scenes[book.id][i];
+      assert.ok(success && statSync("public" + clips[task]).size > 3000);
+    }
+  }
+  for (const name of animalNames)
+    assert.ok(
+      statSync("public" + clips["Meu nome é " + name + "!"]).size > 3000,
+    );
+});

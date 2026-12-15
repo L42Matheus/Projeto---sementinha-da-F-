@@ -9,9 +9,9 @@ writeFileSync(
   "dist/sw.js",
   `
 const name='semente-${hash.digest("hex")}'
-self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(${JSON.stringify(["/", ...files])})))
+self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(${JSON.stringify(["/", ...files])})).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('semente-')&&k!==name).map(k=>caches.delete(k)))).then(()=>clients.claim()))
-self.onfetch=e=>e.respondWith(caches.match(e.request).then(async r=>{
+self.onfetch=e=>e.respondWith(caches.open(name).then(cache=>cache.match(e.request,{ignoreSearch:e.request.mode==="navigate"})).then(async r=>{
  if(!r)return fetch(e.request)
  const range=e.request.headers.get('range')?.match(/^bytes=([0-9]+)-([0-9]*)$/)
  if(!range||!e.request.url.endsWith('.mp3'))return r

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Star, ChevronLeft, ChevronRight, Check, Map } from "lucide-react";
-import { Seed, Scene } from "./art";
+import { Star, Check } from "lucide-react";
+import { Seed } from "./art";
 import { medals } from "./model";
 import Listen from "./Listen";
 import quests from "./data/quests.json";
@@ -124,7 +124,7 @@ export function Trail({ p, next, read, start }) {
         </div>
       </div>
       <p>
-        Ganhe estrelas respondendo à pergunta, encontrando as sementes e
+        Ganhe estrelas respondendo à pergunta, interagindo com as cenas e
         vencendo o desafio de cada fase.
       </p>
     </div>
@@ -178,38 +178,5 @@ export function Challenge({ s, win, back, opt }) {
       <p role="status">{hint}</p>
       <button onClick={back}>Voltar à conquista</button>
     </section>
-  );
-}
-export function Discovery({ s, p, step, catchSeed }) {
-  const found = p.seeds?.[s.id] || [];
-  const got = found.includes(step);
-  const [x, y] = [
-    [18, 24],
-    [79, 75],
-    [23, 76],
-    [72, 19],
-  ][(step + books.indexOf(s)) % 4];
-  return (
-    <>
-      <div className="picture">
-        <Scene id={s.art} step={step} />
-        <button
-          className="hiddenSeed"
-          disabled={got}
-          aria-label={got ? "Semente encontrada" : "Colher semente"}
-          onClick={catchSeed}
-          style={{ left: x + "%", top: y + "%" }}
-        >
-          {got ? "✓" : "🌱"}
-        </button>
-      </div>
-      <div className="row task" aria-live="polite">
-        {got ? "Você encontrou!" : "Toque no brotinho da cena."}
-        <b>
-          🌱 {found.length}/{s.scenes.length}
-        </b>
-      </div>
-      {got && step === 0 && <small>{s.fact}</small>}
-    </>
   );
 }

@@ -30,6 +30,8 @@ export default function Listen({ text, opt, label = "Ouvir" }) {
         setStatus("Continuar áudio");
         return;
       }
+      for (const other of document.querySelectorAll("audio"))
+        if (other !== player) other.pause();
       if (restart) player.currentTime = 0;
       player.preservesPitch = true;
       player.playbackRate = opt.rate;
@@ -65,6 +67,9 @@ export default function Listen({ text, opt, label = "Ouvir" }) {
           ref={audio}
           src={src}
           preload="auto"
+          onPause={(e) => {
+            if (!e.currentTarget.ended) setStatus("Continuar áudio");
+          }}
           onEnded={() => setStatus("Ouvir")}
         />
       )}

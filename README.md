@@ -14,6 +14,12 @@ Em Atividades e nos desafios de cada fase, toque em **Ouvir instruções**. A na
 
 As instruções ficam em src/data/instructions.json, na ordem de games em extras.json. Um trecho serve aos dois níveis quando o enunciado é igual. Nos desafios a narração usa o primeiro campo de cada entrada em quests.json. Ao trocar perguntas ou figuras, confira também a ordem das opções faladas.
 
+### Cenas jogáveis
+
+As 40 cenas têm ações próprias. Em cada uma, use **Ouvir** para a história e **Ouvir dica** para a tarefa. **Pista** realça o próximo objeto. Arraste ou selecione o objeto e o destino com dois toques ou pelo teclado. Ao concluir, a criança ganha a semente da cena. Ela pode repetir a brincadeira ou avançar livremente. No segundo trecho de O bom pastor as ovelhas dizem os nomes quando os efeitos estão ligados e o modo sensorial está desligado.
+
+Para acrescentar cenas, associe a chave da história à sequência de instruções e mensagens em src/data/scenes.json e às interações em src/stage.js. src/Play.jsx aplica as ações e src/PlayArt.jsx renderiza personagens e cenários. Cadastre os novos áudios em src/data/audio.json. Após o build, rode `node tests/scenes.mjs` para testar a sequência completa sem rede, incluindo arrastar, selecionar com dois toques, repetir e usar o teclado.
+
 ## Arquitetura e conteúdo
 
 O [Frank Korean](https://github.com/akitaonrails/frank-korean) usa Hugo, histórias ordenadas com metadados de nível e idade, áudio por trecho, ajuda por toque, perguntas de recuperação e vocabulário no navegador. Aqui o leitor em React e JavaScript usa cenas curtas, curiosidades, perguntas e revisitas livres. Nenhum conteúdo, tema ou código daquela obra foi incorporado.
@@ -22,7 +28,7 @@ O [Frank Korean](https://github.com/akitaonrails/frank-korean) usa Hugo, histór
 - Para acrescentar uma história, duplique um registro de src/data/stories.json. Use id novo e estável, world a partir de zero, título, referência, idade, objetivo, valor, cenas, curiosidade, reflexão, missão e prêmio. A primeira das três opções é a correta. A interface alterna a posição. Use uma chave art existente para reutilizar um cenário. Desenhos novos podem ser acrescentados em Scene. Preserve a ordem dos primeiros registros usados em jogos e sugestões.
 - src/data/extras.json define mundos, paleta de flores, orações, emoções e catálogo de atividades. O jardim associa conquistas a posições livres e troca duas posições ao mover. Não há penalidades.
 - IndexedDB via idb-keyval armazena perfis, apelidos, progresso e preferências neste navegador. Não há conta, anúncios, analytics nem sincronização. A escolha de emoção não é salva. Para apagar perfis use Perfil → Área dos responsáveis. O cálculo é uma barreira simples para crianças pequenas, sem autenticação forte. Os perfis são selecionáveis por todos no dispositivo. Evite nomes reais. Apagar dados do navegador também apaga o jardim.
-- offline.js gera o service worker versionado no build. Abra em HTTPS ou localhost e aguarde o primeiro carregamento completo antes de desconectar. Instale pelo menu do navegador ou use Adicionar à Tela de Início. Feche as abas antigas para ativar atualizações.
+- offline.js gera o service worker versionado no build. Abra em HTTPS ou localhost e aguarde o primeiro carregamento completo antes de desconectar. Instale pelo menu do navegador ou use Adicionar à Tela de Início. Após baixar a nova versão, o navegador a usará na próxima abertura ou recarga. Não é preciso apagar o progresso.
 
 ## Railway
 
@@ -30,7 +36,7 @@ Conecte o repositório na branch main em um serviço Railway. O Dockerfile execu
 
 ## Limites e validações pendentes
 
-Os 99 arquivos MP3 em public/audio foram sintetizados previamente em português com a voz F5 do [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)). A edição de entonação foi feita com Praat e o volume foi normalizado com FFmpeg. Os arquivos são distribuídos com o aplicativo. A síntese não roda no aparelho. O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
+Os 142 arquivos MP3 em public/audio foram sintetizados previamente em português com a voz F5 do [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)). A edição de entonação foi feita com Praat e o volume foi normalizado com FFmpeg. Os arquivos são distribuídos com o aplicativo. A síntese não roda no aparelho. O navegador armazena os áudios junto com o app após a primeira carga. A pronúncia sintética pode variar. Para novos textos adicione o caminho em src/data/audio.json usando como chave o texto exato da leitura. Na ausência de uma faixa, a Web Speech API depende da voz disponível no aparelho. As cenas variam composições SVG compartilhadas. Orações e algumas atividades usam emojis do sistema. A música é gerada localmente e começa desativada. Não há envio de notificações nem compartilhamento externo. Uma conquista por história, tipo de atividade e dia de missão. O controle de estímulos não tem finalidade clínica. Faltam validação com famílias e pessoas autistas, revisão pedagógica, auditoria WCAG e avaliação de privacidade antes de ampliar o uso institucional.
 
 ## Licenças de terceiros
 
@@ -39,4 +45,4 @@ React, React DOM, Vite e Prettier usam MIT. Lucide React usa ISC e inclui ícone
 
 ## Mapa da aventura
 
-O mapa deixa os quatro mundos abertos. Cada fase rende uma estrela pela pergunta, outra por encontrar todos os brotos e a terceira pelo desafio de figuras configurado em src/data/quests.json. As recompensas de mundo são concedidas quando todas as perguntas daquele mundo forem concluídas. O perfil preserva as conquistas anteriores. Para incluir um desafio, use o identificador da história com a instrução, a figura-alvo, cinco distratores e o nome acessível do alvo.
+O mapa deixa os quatro mundos abertos. Cada fase rende uma estrela pela pergunta, outra por completar todas as interações das cenas e a terceira pelo desafio de figuras configurado em src/data/quests.json. As recompensas de mundo são concedidas quando todas as perguntas daquele mundo forem concluídas. O perfil preserva as conquistas anteriores. Para incluir um desafio, use o identificador da história com a instrução, a figura-alvo, cinco distratores e o nome acessível do alvo.

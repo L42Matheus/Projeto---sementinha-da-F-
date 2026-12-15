@@ -339,20 +339,6 @@ footer {
   flex-wrap: wrap;
   margin: 20px auto;
 }
-.picture {
-  position: relative;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-}
-.picture span {
-  position: absolute;
-  bottom: 10%;
-  right: 8%;
-  background: white;
-  border-radius: 50%;
-  padding: 9px 17px;
-}
 .scene {
   width: 100%;
 }

@@ -76,7 +76,7 @@ export function Seed({ mood = 0 }) {
     </svg>
   );
 }
-function Person({ robe = "#fff9e6", beard = true, mood = 0 }) {
+export function Person({ robe = "#fff9e6", beard = true, mood = 0 }) {
   return (
     <g>
       <path
@@ -118,7 +118,7 @@ function Person({ robe = "#fff9e6", beard = true, mood = 0 }) {
     </g>
   );
 }
-function Sheep({ mood }) {
+export function Sheep({ mood }) {
   return (
     <g>
       <path
@@ -166,7 +166,7 @@ export function Bloom({ color = "#fff", x = 0, y = 0, s = 1 }) {
     </g>
   );
 }
-function Tree() {
+export function Tree() {
   return (
     <g>
       <path fill="#995736" d="M-12 0L-7 -102H6L13 0" />
