@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ovelha",
+    "world": 0,
+    "title": "A ovelhinha perdida",
+    "ref": "Lucas 15, 3–7",
+    "value": "cuidado",
+    "goal": "Perceber quem precisa de ajuda",
+    "age": "4+",
+    "art": "ovelha",
+    "scenes": [
+      "Um pastor contava suas cem ovelhas no campo.",
+      "Faltava uma! Ela tinha se afastado do rebanho.",
+      "O pastor saiu à procura dela, olhando atrás de cada moita.",
+      "Que alegria! Ele a encontrou e a levou nos ombros para casa."
+    ],
+    "question": "O que o pastor fez quando faltou uma ovelha?",
+    "options": ["Foi procurar a ovelha", "Foi dormir", "Plantou uma árvore"],
+    "reflection": "Cada um importa para Deus. Como podemos acolher quem ficou de fora?",
+    "mission": "Convide alguém para brincar com você.",
+    "fact": "Uma ovelha reconhece a voz do seu pastor.",
+    "reward": "Flor do cuidado"
+  },
+  {
+    "id": "criancas",
+    "world": 0,
+    "title": "Jesus e as crianças",
+    "ref": "Marcos 10, 13–16",
+    "value": "amor",
+    "goal": "Incluir os pequenos",
+    "age": "4+",
+    "art": "criancas",
+    "scenes": [
+      "Algumas famílias levaram suas crianças até Jesus.",
+      "Os amigos de Jesus tentaram impedir a passagem.",
+      "Jesus pediu que deixassem as crianças se aproximar.",
+      "Ele as abraçou e abençoou uma por uma."
+    ],
+    "question": "Quem Jesus recebeu com carinho?",
+    "options": ["As crianças", "Só os adultos", "Só os amigos"],
+    "reflection": "Jesus tem tempo para você. Quem você gostaria de escutar hoje?",
+    "mission": "Ouça com atenção uma história de alguém da família.",
+    "fact": "A bênção é um jeito de pedir o bem para alguém.",
+    "reward": "Flor do amor"
+  },
+  {
+    "id": "pastor",
+    "world": 0,
+    "title": "O bom pastor",
+    "ref": "João 10, 1–15",
+    "value": "confiança",
+    "goal": "Reconhecer o cuidado",
+    "age": "4+",
+    "art": "pastor",
+    "scenes": [
+      "Jesus contou como o pastor entra pela porta do cercado.",
+      "Ele conhece cada ovelha pelo nome.",
+      "As ovelhas reconhecem sua voz e o seguem até o pasto.",
+      "Jesus explicou que é como o bom pastor que as protege."
+    ],
+    "question": "Como o pastor chama suas ovelhas?",
+    "options": ["Pelo nome", "Pela cor", "Pelo tamanho"],
+    "reflection": "Que bom ter com quem contar! Quem cuida de você?",
+    "mission": "Agradeça a alguém que cuida de você.",
+    "fact": "O cercado é um lugar de descanso para o rebanho.",
+    "reward": "Flor da confiança"
+  },
+  {
+    "id": "viajante",
+    "world": 1,
+    "title": "O bom samaritano",
+    "ref": "Lucas 10, 25–37",
+    "value": "bondade",
+    "goal": "Ajudar com segurança",
+    "age": "6+",
+    "art": "viajante",
+    "scenes": [
+      "Na estrada de Jericó, um viajante ficou ferido.",
+      "Duas pessoas passaram por ele sem parar.",
+      "Um samaritano parou e cuidou das feridas dele.",
+      "Ele levou o viajante a uma hospedaria e pagou pela estadia."
+    ],
+    "question": "Quem parou para ajudar?",
+    "options": ["O samaritano", "Ninguém", "Dois amigos"],
+    "reflection": "Podemos pedir ajuda a um adulto quando alguém se machuca.",
+    "mission": "Ajude a guardar os brinquedos.",
+    "fact": "Uma hospedaria recebe viajantes para descansar.",
+    "reward": "Flor da bondade"
+  },
+  {
+    "id": "paes",
+    "world": 1,
+    "title": "A multiplicação dos pães",
+    "ref": "João 6, 1–13",
+    "value": "gratidão",
+    "goal": "Descobrir a partilha",
+    "age": "6+",
+    "art": "paes",
+    "scenes": [
+      "Uma multidão ouvia Jesus perto de um monte. Estava na hora de comer.",
+      "Um menino tinha cinco pães e dois peixinhos.",
+      "Jesus agradeceu a Deus e repartiu o alimento.",
+      "Todos comeram até ficar satisfeitos. Ainda sobraram doze cestos!"
+    ],
+    "question": "O que o menino tinha?",
+    "options": ["Pães e peixes", "Figos e uvas", "Leite e mel"],
+    "reflection": "Uma pequena partilha pode alcançar muita gente. Pelo que você agradece?",
+    "mission": "Agradeça pela sua próxima refeição.",
+    "fact": "Os discípulos recolheram as sobras para não desperdiçar.",
+    "reward": "Flor da gratidão"
+  },
+  {
+    "id": "zaqueu",
+    "world": 1,
+    "title": "Jesus e Zaqueu",
+    "ref": "Lucas 19, 1–10",
+    "value": "honestidade",
+    "goal": "Aprender a reparar erros",
+    "age": "6+",
+    "art": "zaqueu",
+    "scenes": [
+      "Zaqueu queria ver Jesus, mas a multidão era alta demais para ele.",
+      "Ele correu e subiu numa árvore.",
+      "Jesus olhou para cima e pediu para ficar na casa de Zaqueu.",
+      "Zaqueu o recebeu feliz e prometeu devolver muito mais do que havia cobrado a mais."
+    ],
+    "question": "Onde Zaqueu subiu?",
+    "options": ["Numa árvore", "Num barco", "No telhado"],
+    "reflection": "Podemos corrigir nossos erros. Como devolver algo que pegamos emprestado?",
+    "mission": "Guarde algo que usou no lugar certo.",
+    "fact": "A árvore de Zaqueu era uma espécie de figueira.",
+    "reward": "Flor da honestidade"
+  },
+  {
+    "id": "barco",
+    "world": 2,
+    "title": "Jesus acalma a tempestade",
+    "ref": "Marcos 4, 35–41",
+    "value": "coragem",
+    "goal": "Reconhecer e comunicar o medo",
+    "age": "6+",
+    "art": "barco",
+    "scenes": [
+      "Jesus e seus amigos atravessavam um lago de barco.",
+      "Um vento forte levantou ondas enormes.",
+      "Com medo, os amigos acordaram Jesus e pediram ajuda.",
+      "Jesus falou ao vento e ao mar. Tudo ficou calmo."
+    ],
+    "question": "O que os amigos fizeram com medo?",
+    "options": ["Pediram ajuda", "Pularam no lago", "Esconderam o barco"],
+    "reflection": "Sentir medo é natural. Para quem você pode contar o que sente?",
+    "mission": "Converse com alguém de confiança sobre seu dia.",
+    "fact": "As ondas crescem quando o vento sopra sobre a água.",
+    "reward": "Flor da coragem"
+  },
+  {
+    "id": "filho",
+    "world": 2,
+    "title": "O filho pródigo",
+    "ref": "Lucas 15, 11–32",
+    "value": "perdão",
+    "goal": "Refletir sobre recomeços",
+    "age": "6+",
+    "art": "filho",
+    "scenes": [
+      "Um filho saiu de casa com sua parte da herança.",
+      "Gastou tudo e ficou com fome e saudade.",
+      "Ele resolveu voltar e pedir desculpas ao pai.",
+      "O pai correu para abraçá-lo e preparou uma festa."
+    ],
+    "question": "Como o pai recebeu o filho?",
+    "options": ["Com um abraço", "Com silêncio", "Com a porta fechada"],
+    "reflection": "Pedir desculpas pode ser o começo de uma mudança. O que você diria ao filho?",
+    "mission": "Faça um desenho para alguém querido.",
+    "fact": "O pai viu o filho quando ele ainda estava longe.",
+    "reward": "Flor do perdão"
+  },
+  {
+    "id": "semeador",
+    "world": 3,
+    "title": "A parábola do semeador",
+    "ref": "Mateus 13, 1–23",
+    "value": "paciência",
+    "goal": "Praticar o que aprendemos",
+    "age": "6+",
+    "art": "semeador",
+    "scenes": [
+      "Um semeador saiu espalhando sementes.",
+      "Os pássaros comeram as que caíram no caminho.",
+      "Entre pedras e espinhos, outras não conseguiram crescer bem.",
+      "Na terra boa, as plantas cresceram e deram muitos frutos."
+    ],
+    "question": "Onde cresceram muitos frutos?",
+    "options": ["Na terra boa", "Nas pedras", "Na estrada"],
+    "reflection": "Ouvir e praticar a palavra de Jesus é como cuidar de uma semente.",
+    "mission": "Cuide de uma plantinha com um adulto.",
+    "fact": "Raízes ajudam a planta a buscar água.",
+    "reward": "Flor da paciência"
+  },
+  {
+    "id": "casa",
+    "world": 3,
+    "title": "A casa construída sobre a rocha",
+    "ref": "Mateus 7, 24–27",
+    "value": "esperança",
+    "goal": "Transformar palavras em ações",
+    "age": "6+",
+    "art": "casa",
+    "scenes": [
+      "Jesus falou de duas pessoas que construíram casas.",
+      "Uma escolheu a rocha. A outra escolheu a areia.",
+      "Veio a chuva e os rios encheram. A casa sobre a areia caiu.",
+      "A casa sobre a rocha ficou firme, mesmo com o vento."
+    ],
+    "question": "Qual casa ficou firme?",
+    "options": ["A da rocha", "A da areia", "Nenhuma"],
+    "reflection": "Praticar o bem é como construir sobre a rocha. Que gesto você pode praticar?",
+    "mission": "Escolha uma tarefa simples para fazer em família.",
+    "fact": "A base de uma casa se chama fundação.",
+    "reward": "Flor da esperança"
+  }
+]

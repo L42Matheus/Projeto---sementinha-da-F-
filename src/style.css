@@ -1,0 +1,706 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --green: #24754c;
+  --text: #253e49;
+  color: var(--text);
+  background: #fffbf0;
+  font:
+    700 1.08rem/1.45 "Nunito Variable",
+    sans-serif;
+}
+h1,
+h2,
+.brand,
+.cards button,
+.primary {
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  line-height: 1.13;
+}
+h1,
+h2,
+p {
+  margin: 0.65em 0;
+}
+h1 {
+  font-size: 2.1rem;
+}
+h2 {
+  font-size: 1.55rem;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 18px;
+  background: white;
+  padding: 11px 17px;
+  min-height: 46px;
+  min-width: 46px;
+}
+button,
+.row,
+label,
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 4px solid #194aa4;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  button:enabled:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.97);
+  }
+}
+button:active {
+  transform: scale(0.98);
+}
+svg {
+  flex-shrink: 0;
+  display: block;
+}
+.wrap {
+  width: min(1000px, 91%);
+  margin: auto;
+}
+main {
+  padding: 20px 0 122px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.row,
+label {
+  justify-content: space-between;
+}
+header,
+nav {
+  background: #fffef9;
+  box-shadow: 0 2px 12px #7553280c;
+}
+header .wrap {
+  height: 80px;
+}
+header button,
+.greeting button {
+  border: 1px solid #efe9da;
+  border-radius: 50px;
+  padding: 11px;
+  color: var(--green);
+  box-shadow: 0 3px #ebe7da;
+}
+.brand {
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  gap: 6px;
+  font-size: 1.8rem;
+  letter-spacing: -0.6px;
+}
+.brand span {
+  color: #cf7222;
+}
+.brand svg {
+  fill: #9ccf55;
+}
+.greeting {
+  justify-content: start;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.greeting > svg {
+  width: 96px;
+}
+.greeting h1 {
+  margin: 0 0 4px;
+}
+.greeting span,
+small {
+  color: #536574;
+}
+.greeting button {
+  margin-left: auto;
+  padding: 10px 19px;
+}
+.greeting button svg {
+  color: #e57358;
+  fill: #ffceac;
+}
+.hero,
+.garden {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #dff6fc;
+  box-shadow: 0 5px #c8dfaf;
+}
+.hero > .scene,
+.garden > .scene {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.copy {
+  position: relative;
+  width: 52%;
+  padding: 34px 0 36px 5%;
+}
+.tag {
+  display: inline-flex;
+  background: #fff2b8;
+  border-radius: 30px;
+  color: #865110;
+  padding: 6px 14px;
+  font-size: 0.94rem;
+  font-weight: 900;
+}
+.copy h1 {
+  font-size: clamp(2.35rem, 4.5vw, 3.32rem);
+  max-width: 13ch;
+  line-height: 1.02;
+  color: #193e56;
+  margin: 16px 0 23px;
+}
+.primary {
+  background: #248351;
+  color: white;
+  box-shadow: 0 5px #156038;
+  font-size: 1.2rem;
+  padding: 16px 25px;
+  border-radius: 20px;
+}
+.explore {
+  margin: 31px 0 16px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.cards button {
+  background: #ffeadf;
+  box-shadow: 0 4px #f5cdb8;
+  text-align: left;
+  justify-content: start;
+  padding: 22px 16px;
+  border-radius: 24px;
+  color: #813d30;
+  font-size: 1.24rem;
+}
+.cards button:nth-child(2) {
+  background: #eee8ff;
+  box-shadow: 0 4px #dcd3f5;
+  color: #573e8b;
+}
+.cards button:last-child {
+  background: #e0f4d6;
+  box-shadow: 0 4px #c3e3ac;
+  color: #295b38;
+}
+.cards svg,
+.wide > svg:last-child {
+  margin-left: auto;
+}
+i {
+  font: normal 3rem/1.35 sans-serif;
+}
+small {
+  display: block;
+  font: 750 0.93rem/1.35 "Nunito Variable";
+  margin-top: 5px;
+}
+.journey,
+section {
+  display: block;
+  padding: 24px;
+  background: #fff;
+  border: 2px solid #f0ecde;
+  border-radius: 26px;
+  margin: 24px auto;
+  width: 100%;
+}
+.journey h2,
+.row h2 {
+  margin: 0;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 15px;
+  border: 0;
+  background: #ebeede;
+  border-radius: 18px;
+  margin-top: 13px;
+  accent-color: var(--green);
+}
+progress::-webkit-progress-bar {
+  background: #ebeede;
+  border-radius: 18px;
+}
+progress::-webkit-progress-value {
+  background: #75b956;
+  border-radius: 18px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid #eee8da;
+  box-shadow: 0 -4px 18px #6444120a;
+  padding: 9px 0 calc(9px + env(safe-area-inset-bottom));
+}
+nav > div {
+  max-width: 810px;
+  display: flex;
+  justify-content: space-around;
+  margin: auto;
+}
+nav button {
+  flex-direction: column;
+  gap: 3px;
+  color: #586978;
+  background: none;
+  font-weight: 850;
+  font-size: 0.91rem;
+  padding: 6px;
+  width: 18%;
+}
+nav button svg {
+  width: 27px;
+  height: 27px;
+}
+[aria-current],
+button[aria-pressed="true"] {
+  color: #18643f;
+  background: #e0f4d8;
+}
+nav [aria-current] svg {
+  fill: #8bc992;
+}
+section {
+  max-width: 740px;
+}
+section button,
+.wide,
+.back,
+input,
+select {
+  background: #f2f6ec;
+}
+.wide {
+  width: 100%;
+  margin: 12px 0;
+  text-align: left;
+  justify-content: start;
+  padding: 14px 18px;
+}
+.wide .scene {
+  width: 24%;
+  border-radius: 14px;
+}
+.center,
+.reader,
+footer {
+  text-align: center;
+}
+.center > button,
+.reader > button {
+  margin: 10px auto;
+}
+.center > svg {
+  width: 100px;
+  margin: auto;
+}
+.row.center {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px auto;
+}
+.picture {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+.picture span {
+  position: absolute;
+  bottom: 10%;
+  right: 8%;
+  background: white;
+  border-radius: 50%;
+  padding: 9px 17px;
+}
+.scene {
+  width: 100%;
+}
+label {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+input {
+  max-width: 180px;
+}
+input[type="checkbox"] {
+  min-width: 25px;
+  width: 25px;
+  accent-color: var(--green);
+}
+.garden {
+  padding-top: 170px;
+  background: #83c455;
+}
+.garden > .scene {
+  top: 0;
+  height: 240px;
+}
+.plots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: linear-gradient(transparent, #83c455 65px);
+  padding: 10px;
+}
+.plots button {
+  background: #ffffff22;
+  border-radius: 50%;
+  margin: 1px;
+  padding: 0;
+  font-size: 2rem;
+  height: 58px;
+  min-width: 0;
+}
+.plots svg {
+  height: 100%;
+}
+.plots .chosen,
+[aria-pressed="true"]:not(header button) {
+  outline: 3px solid var(--green);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.choices button {
+  flex-direction: column;
+}
+.choices svg {
+  width: 68px;
+}
+.paint {
+  position: relative;
+  height: 250px;
+}
+.paint button {
+  position: absolute;
+  left: calc(50% - 24px);
+  top: calc(50% - 39px);
+  height: 78px;
+  width: 48px;
+  border: 2px solid #465142;
+  border-radius: 50%;
+}
+.paint:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: #ffc650;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+}
+.puzzle,
+.assembled {
+  width: min(100%, 360px);
+  margin: 14px auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.puzzle button {
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 0;
+}
+.puzzle svg {
+  width: 200%;
+}
+.puzzle button:nth-child(odd) svg {
+  margin-top: -60.37%;
+}
+.puzzle button:nth-child(n + 3) svg {
+  margin-left: -100%;
+}
+.puzzle button svg {
+  margin-bottom: -60.37%;
+}
+.puzzle button:nth-child(odd) svg {
+  margin-bottom: 0;
+}
+.assembled {
+  display: block;
+}
+.assembled span {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: #ddd;
+  border: 1px solid white;
+}
+.still * {
+  transition: none !important;
+}
+.still button:hover,
+.still button:active {
+  transform: none;
+}
+.quiet .cards button,
+.quiet .tag {
+  background: white;
+  box-shadow: none;
+}
+.quiet .scene {
+  filter: saturate(0.58);
+}
+.contrast,
+.contrast
+  :is(
+    section,
+    button:not([style]),
+    nav,
+    header,
+    small,
+    h1,
+    h2,
+    span,
+    .tag,
+    label,
+    input,
+    select,
+    .copy
+  ) {
+  background: #fff !important;
+  color: #111 !important;
+  border-color: #111;
+}
+.contrast button {
+  border: 2px solid;
+}
+.contrast [aria-current] {
+  text-decoration: underline 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:enabled:hover,
+  button:active {
+    transform: none;
+  }
+}
+@media (max-width: 920px) {
+  .cards {
+    gap: 10px;
+  }
+  .cards button {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cards svg {
+    display: none;
+  }
+  .hero > .scene {
+    width: 90%;
+    left: 15%;
+    mask-image: linear-gradient(90deg, transparent, #000 46%);
+  }
+  .copy {
+    width: 55%;
+  }
+}
+@media (max-width: 680px) {
+  header .wrap {
+    height: 66px;
+  }
+  .brand {
+    font-size: 1.23rem;
+    gap: 3px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  header .row {
+    gap: 5px;
+  }
+  header button:not(.brand) {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px;
+  }
+  header svg {
+    width: 21px;
+  }
+  .greeting {
+    gap: 7px;
+  }
+  .greeting > svg {
+    width: 61px;
+  }
+  .greeting h1 {
+    font-size: 1.4rem;
+  }
+  .greeting span {
+    font-size: 0.89rem;
+    display: block;
+  }
+  .greeting button {
+    font-size: 0.8rem;
+    padding: 7px;
+    flex-direction: column;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .hero {
+    border-radius: 25px;
+  }
+  .hero > .scene {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.95;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    mask-image: linear-gradient(transparent, #000 27%);
+  }
+  .copy {
+    padding: 20px 18px 47%;
+    width: 100%;
+  }
+  .copy h1 {
+    max-width: none;
+    font-size: 2rem;
+    margin: 10px 0 14px;
+  }
+  .tag {
+    font-size: 0.86rem;
+  }
+  .primary {
+    font-size: 1.06rem;
+    padding: 12px 18px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .cards button {
+    flex-direction: row;
+    text-align: left;
+    padding: 12px 18px;
+    font-size: 1.15rem;
+  }
+  .cards svg {
+    display: block;
+  }
+  i {
+    font-size: 2.45rem;
+  }
+  small {
+    font-size: 0.85rem;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+  h2 {
+    font-size: 1.27rem;
+  }
+  section,
+  .journey {
+    padding: 15px;
+  }
+  .row b {
+    font-size: 0.84rem;
+  }
+  nav button {
+    width: 20%;
+    font-size: min(0.77rem, 3.35vw);
+    padding: 6px 0;
+  }
+  .reader .row button {
+    padding: 10px;
+    font-size: 0.95rem;
+    gap: 3px;
+  }
+  .reader .row {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .wide {
+    padding: 12px 10px;
+  }
+}
+
+.paint ~ button {
+  display: inline-flex;
+}
+.center > button[aria-label] {
+  display: inline-flex;
+  margin: 4px;
+}
+.contrast .paint button,
+.contrast .center > button[aria-label] {
+  forced-color-adjust: none;
+}
+@media (max-width: 380px) {
+  header .brand {
+    font-size: min(1.15rem, 4.7vw);
+  }
+  .greeting h1 {
+    font-size: 1.2rem;
+  }
+  .greeting button {
+    font-size: 0.76rem;
+  }
+  .primary {
+    padding: 10px;
+  }
+  .reader .row button {
+    font-size: 0.83rem;
+    padding: 8px;
+  }
+}
+@media (max-width: 680px) {
+  .hero > .scene {
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+}
+@media (min-width: 681px) and (max-width: 920px) {
+  .hero > .scene {
+    left: 12%;
+  }
+}

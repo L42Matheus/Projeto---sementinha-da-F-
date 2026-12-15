@@ -1,0 +1,72 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+process.env.PORT = "4176";
+process.env.HOST = "127.0.0.1";
+const server = process.env.URL ? null : (await import("../server.js")).default;
+const b = await chromium.launch({ channel: "chrome" });
+try {
+  const p = await b.newPage({ viewport: { width: 375, height: 830 } });
+  p.setDefaultTimeout(10000);
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await p.goto(process.env.URL || "http://127.0.0.1:4176");
+  await p.waitForSelector(".hero");
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  const click = (s) => p.getByText(s, { exact: true }).first().click();
+  await click("Começar história");
+  await click("Avançar");
+  await p.getByText("2/5", { exact: true }).waitFor();
+  await p.reload();
+  await click("Continuar");
+  await p.getByText("2/5", { exact: true }).waitFor();
+  for (let i = 0; i < 3; i++) await click("Avançar");
+  await click("Foi dormir");
+  await p.getByText(/pensar juntos/).waitFor();
+  await click("Foi procurar a ovelha");
+  await click("Ver meu jardim");
+  await p.locator(".plots button:enabled").first().click();
+  await p.locator(".plots button").nth(3).click();
+  await p.waitForFunction(async () => {
+    const db = await new Promise((resolve) => {
+      const r = indexedDB.open("keyval-store");
+      r.onsuccess = () => resolve(r.result);
+    });
+    const r = db.transaction("keyval").objectStore("keyval").get("garden");
+    return new Promise(
+      (resolve) =>
+        (r.onsuccess = () => {
+          db.close();
+          resolve(r.result.profiles[0].slots.doneovelha === 3);
+        }),
+    );
+  });
+  await p.context().setOffline(true);
+  await p.reload();
+  await click("Jardim");
+  await p.locator(".plots button").nth(3).click();
+  await click("Atividades");
+  await p.getByText("Quebra-cabeça").click();
+  for (let i of [1, 3, 0, 2]) await p.locator(".puzzle button").nth(i).click();
+  await click("Brincar de novo");
+  await click("Perfil");
+  const answer = await p
+    .locator("label")
+    .filter({ hasText: "Quanto" })
+    .innerText();
+  await p
+    .locator("input[type=number]")
+    .fill(String(Number(answer.match(/\d+/)[0]) * 7));
+  await click("Entrar");
+  await p.locator("input[maxlength]").fill("Sol");
+  await click("Criar perfil");
+  await click("Início");
+  await p.getByText("Olá, Sol!").waitFor();
+  await p.getByText("0 flores").waitFor();
+  assert.deepEqual(errors, []);
+  console.log(
+    "OK • leitura, retomada, pergunta, jardim, modo offline, jogo e perfis",
+  );
+} finally {
+  await b.close();
+  server?.close();
+}

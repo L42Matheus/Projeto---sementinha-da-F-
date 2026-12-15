@@ -1,0 +1,71 @@
+{
+  "worlds": [
+    "O amor de Jesus",
+    "Aprendendo a bondade",
+    "Aprendendo sobre sentimentos",
+    "Sementes que crescem"
+  ],
+  "prayers": [
+    [
+      "Da manhã",
+      "🌞",
+      "Jesus, que eu comece este dia com alegria e encontre um jeito de fazer o bem. Amém."
+    ],
+    [
+      "Antes de dormir",
+      "🌙",
+      "Deus, cuida de mim nesta noite. Que eu descanse em paz no teu amor. Amém."
+    ],
+    [
+      "De agradecimento",
+      "🌻",
+      "Deus, agradeço pelo alimento, pelas brincadeiras e pelas mãos que cuidam de mim. Amém."
+    ],
+    [
+      "Pela família",
+      "🏡",
+      "Jesus, ajuda nossa família a conversar com carinho e a ouvir com paciência. Amém."
+    ],
+    [
+      "Pelos amigos",
+      "💛",
+      "Jesus, cuida dos meus amigos. Ajuda a gente a incluir quem está sozinho. Amém."
+    ],
+    [
+      "Nos momentos de medo",
+      "🕯️",
+      "Jesus, fica comigo quando eu tiver medo. Ajuda a me lembrar de pedir ajuda. Amém."
+    ]
+  ],
+  "feelings": [
+    ["Alegria", "Uma brincadeira fez você sorrir?", 1, 1],
+    ["Tristeza", "Sentiu saudade de alguém?", 2, 0],
+    ["Medo", "Um barulho assustou você?", 4, 6],
+    ["Raiva", "Algo não saiu como queria?", 3, 7],
+    ["Gratidão", "Alguém ajudou você?", 1, 4],
+    ["Tranquilidade", "Descansou num cantinho gostoso?", 0, 2]
+  ],
+  "games": [
+    "Minhas emoções",
+    "Jogo da memória",
+    "Pintura",
+    "Quebra-cabeça",
+    "Ordenar cenas",
+    "Qual combina?",
+    "Quem sou eu?",
+    "Gestos de bondade",
+    "Descubra a figura"
+  ],
+  "flowers": [
+    "#ef6868",
+    "#f2a4db",
+    "#917be4",
+    "#ff8743",
+    "#fff",
+    "#70c6fe",
+    "#ffd33f",
+    "#ff747b",
+    "#d1aaff",
+    "#fff"
+  ]
+}
