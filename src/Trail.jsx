@@ -5,13 +5,12 @@ import { medals } from "./model";
 import quests from "./data/quests.json";
 import books from "./data/stories.json";
 import { worlds } from "./data/extras.json";
-export const prizes = ["🌳", "🐦", "🌈", "🏡", "🪺"];
+export const prizes = ["🌳", "🐦", "🌈", "🏡"];
 export const prizeNames = [
   "Árvore do amor",
   "Passarinho da bondade",
   "Arco-íris da paz",
   "Casa da esperança",
-  "Ninho do acolhimento",
 ];
 export function Stars({ p, s }) {
   const earned = medals(p, s);
@@ -47,7 +46,7 @@ export function Trail({ p, next, read, start }) {
       <div className="worlds">
         {worlds.map((name, i) => (
           <button key={name} aria-pressed={w === i} onClick={() => W(i)}>
-            <span>{["🌿", "🌻", "🌊", "🌷", "✨"][i]}</span>Mundo {i + 1}
+            <span>{["🌿", "🌻", "🌊", "🌷"][i]}</span>Mundo {i + 1}
           </button>
         ))}
       </div>
@@ -93,20 +92,9 @@ export function Trail({ p, next, read, start }) {
             >
               <span className="island">
                 <span className="symbol" aria-hidden="true">
-                  {[
-                    "🐑",
-                    "🧒🏽",
-                    "🔔",
-                    "🩹",
-                    "🍞",
-                    "🌳",
-                    "⛵",
-                    "🏡",
-                    "🌱",
-                    "🪨",
-                    "🪙",
-                    "🐦",
-                  ][books.indexOf(s)] || "📖"}
+                  {["🐑", "🧒🏽", "🔔", "🩹", "🍞", "🌳", "⛵", "🏡", "🌱", "🪨"][
+                    books.indexOf(s)
+                  ] || "📖"}
                 </span>
                 <b>
                   {p.done.includes(s.id) ? (

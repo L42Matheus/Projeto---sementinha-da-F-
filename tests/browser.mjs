@@ -115,35 +115,6 @@ try {
   await click("Início");
   await p.getByText("Olá, Sol!").waitFor();
   assert.equal(await p.locator(".score").innerText(), "0");
-  // A fresh profile can choose the fifth world even while offline.
-  for (const [title, answer, target] of [
-    ["A moeda perdida", "Chamou as amigas", "🪔"],
-    ["O grão de mostarda", "Os passarinhos", "🐦"],
-  ]) {
-    await p.locator("nav").getByText("Mapa").click();
-    await p.locator(".worlds button").nth(4).click();
-    await p.locator(".stage").filter({ hasText: title }).click();
-    await click("Ouvir");
-    await p.waitForFunction(
-      () => document.querySelector("audio").currentTime > 0.1,
-    );
-    for (let i = 0; i < 4; i++) {
-      await p.getByLabel("Colher semente").click();
-      await click("Avançar");
-    }
-    await click(answer);
-    await p.getByText("Jogar desafio").click();
-    for (let i = 0; i < 3; i++)
-      await p
-        .locator(".hunt button")
-        .filter({ hasText: target })
-        .first()
-        .click();
-    await p.getByLabel("3 de 3 estrelas").waitFor();
-    await click("Ver meu jardim");
-  }
-  await p.getByText("Ninho do acolhimento", { exact: true }).waitFor();
-  assert.equal(await p.locator(".plots button:enabled").count(), 3);
   assert.deepEqual(errors, []);
   console.log(
     "OK • leitura, retomada, pergunta, jardim, modo offline, jogo e perfis",

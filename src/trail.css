@@ -44,7 +44,7 @@
 }
 .worlds {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin: 10px 4px 20px;
 }
@@ -73,10 +73,6 @@
 .zone2 {
   --grass: #ade5f7;
   --shade: #94cce8;
-}
-.zone4 {
-  --grass: #e5d6ff;
-  --shade: #cab0ef;
 }
 .zone3 {
   --grass: #ffdae1;
@@ -278,10 +274,10 @@ nav {
     display: none;
   }
   .worlds {
-    gap: 6px;
+    gap: 8px;
   }
   .worlds button {
-    font-size: min(0.8rem, 3vw);
+    font-size: 0.8rem;
     flex-direction: column;
     gap: 1px;
   }
